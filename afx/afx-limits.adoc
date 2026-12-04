@@ -44,7 +44,8 @@ Para os limites mais recentes, consulte link:http://hwu.netapp.com/["Hardware Un
 
  a| 
 * 8 (9.17.1)
-* 32 (9.19.1GA)
+* 32 (9.19.1GA, conjunto de recursos limitado; atualize para 9.19.1P5 ou posterior para suporte mais amplo a recursos; consulte link:afx-architecture-cluster-scale.html["Escala de cluster"])
+* 32 (9.19.1P5, maioria das funcionalidades; consulte link:afx-architecture-cluster-scale.html#32-node-feature-exceptions["Exceções de recursos de 32 nós"])
 
 
 
@@ -56,7 +57,7 @@ Para os limites mais recentes, consulte link:http://hwu.netapp.com/["Hardware Un
 * 2PB (9.17.1)
 * 3PB (9.18.1RC1)
 * 16PB (versão 9.18.1GA)
-* 20PB (9.19.1RC0)
+* 20PB (9.19.1RC0, uma versão inicial limitada para clusters AFX 1K de 32 nós)
 * 32PB (9.19.1GA)
 
 
@@ -127,6 +128,7 @@ Para os limites mais recentes, consulte link:http://hwu.netapp.com/["Hardware Un
  a| 
 * ~4 milhões (FlexVol)
 * ~2 milhões (FlexGroup)
+* ~25 milhões (9.20.1 e posteriores, com maxdirsize definido como 4GB)**
 
 
 
@@ -196,23 +198,52 @@ Para os limites mais recentes, consulte link:http://hwu.netapp.com/["Hardware Un
 
 | Número máximo de FlexCache por origem  a| 
 * 100
+* 200 (9.20.1 e posterior)
 
  a| 
 * 100
+* 200 (9.20.1 e posterior)
+
+
+
+
+| Número máximo de write-back FlexCache por origem  a| 
+* 10
+* 50 (9.20.1 e posteriores)
+
+ a| 
+* 10
+* 50 (9.20.1 e posteriores)
 
 
 
 
 | Número máximo de FlexCache (nó)  a| 
 * 400
+* 2,500 (9.20.1 e posteriores)
 
  a| 
 * 400
 
 
+
+
+| Volumes do SnapMirror Synchronous e do SnapMirror active sync  a| 
+* 400 por par de HA
+* 600 por par de HA (9.20.1 e posteriores)
+
+ a| 
+* 400 por cluster
+* 600 por cluster (9.20.1 e posteriores; SnapMirror sincronização ativa para NAS apenas em clusters de 4 nós)
+
+
 |===
 [role="small"]
 _*FlexGroup o tamanho máximo será limitado a 32 PB de área física._
+
+_**O suporte a diretórios grandes está desativado por padrão. É necessário habilitar a transferência do índice de diretório público e aumentar o maxdirsize do volume do padrão de 320 MB para 4 GB. SnapMirror Synchronous, a migração de SVM e a replicação lógica de diretórios não são compatíveis com volumes com esse recurso ativado._
+
+O ONTAP 9.20.1 não altera os limites máximos da contagem de nós AFX da NetApp, da capacidade total, da contagem de shelves ou da contagem de unidades.
 
 [cols="1,1"]
 |===

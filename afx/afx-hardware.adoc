@@ -79,7 +79,7 @@ NetApp AFX ainda utiliza switches de cluster de backend para comunicação intra
 
 * Suporte a 400GbE
 * Nova VLAN de HA
-* Para obter mais informações, consulte o link:https://www.cisco.com/site/us/en/products/collateral/networking/switches/nexus-9000-series-switches/nexus-9300-gx2-series-fixed-switches-data-sheet.html["Cisco datasheet"^].
+* Para obter mais informações, consulte o link:https://www.cisco.com/site/us/en/products/collateral/networking/switches/nexus-9000-series-switches/nexus-9300-gx2-series-fixed-switches-data-sheet.html["Datasheet do Cisco Nexus 9300-GX2"^] (9332D-GX2B e 9364D-GX2A) e o link:https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/nexus9800-series-switches-ds.html["Datasheet da Cisco N9800 Series"^] (9808).
 
 
 *NetApp switches de cluster AFX*
@@ -121,13 +121,18 @@ Contagem de portas por switch:
 | Cabe em 64 portas (62 utilizáveis após ISL) | Cisco Nexus 9364D-GX2A (2U, 64 x 400GbE) 
 
 
-| Mais de 64 portas | Cisco Nexus 9808, ou conforme especificado em link:https://hwu.netapp.com["Hardware Universe"^] 
+| Mais de 64 portas | Cisco Nexus 9808 (ONTAP 9.19.1P5 e posteriores), ou conforme especificado em link:https://hwu.netapp.com["Hardware Universe"^] 
 |===
+
+NOTE: O Cisco Nexus 9808 tem suporte no ONTAP 9.19.1P5 e em versões posteriores. As versões anteriores do ONTAP 9.19.1 oferecem suporte apenas ao Cisco Nexus 9332D-GX2B e 9364D-GX2A.
+
 
 
 ==== Clusters de 32 nós
 
 Um cluster de 32 nós (o número máximo atual de nós; veja link:afx-limits.html["Máximos e limites"]) consome 32 × portas 400GbE por switch no AFX 1K e 96 × portas 400GbE por switch no AFX 2K (32 × 3), antes dos shelves.
+
+Os clusters de 32 nós exigem uma proporção entre nós e prateleiras de no máximo 4:1 com discos TLC (pelo menos 8 prateleiras) ou 2:1 com discos QLC (pelo menos 16 prateleiras). A quantidade de prateleiras nas tabelas a seguir pressupõe discos TLC. Um cluster AFX 1K de 32 nós com discos QLC precisa de pelo menos 64 portas de switch (32 portas de nó mais 32 portas de prateleira), o que excede as 62 portas utilizáveis no Cisco Nexus 9364D-GX2A.
 
 |===
 | Switch | AFX 1K (32 nós) | AFX 2K (32 nós) 
@@ -168,9 +173,9 @@ Para obter informações sobre os modelos de switches suportados mais recentes e
 
 NetApp AFX atualmente suporta apenas SSDs NVMe conectados nos seguintes tamanhos:
 
-* 15,3 TB
-* 30,1 TB
-* 60,6 TB
+* 15,3 TB (TLC)
+* 30,6 TB (QLC)
+* 61,4TB (QLC)
 
 
 
@@ -178,7 +183,7 @@ NetApp AFX atualmente suporta apenas SSDs NVMe conectados nos seguintes tamanhos
 [[tlc-vs-qlc]]
 === TLC vs. QLC
 
-NetApp AFX pode aproveitar tanto os tipos de flash TLC quanto QLC. Os drives de 15,3 TB são modelos TLC, enquanto os drives com mais de 30,1 TB serão QLC. Independentemente do tipo de mídia, os padrões de desempenho da certificação NVIDIA SuperPod podem ser atendidos.
+O NetApp AFX pode aproveitar os tipos de flash TLC e QLC. Os drives de 15,3 TB são modelos TLC, enquanto os drives de 30,6 TB e 61,4 TB são QLC. Os drives TLC e QLC não podem ser misturados em um cluster AFX, e as capacidades dos drives não podem ser misturadas na zona de disponibilidade de armazenamento. As configurações TLC e QLC podem atender aos requisitos de desempenho de armazenamento do NVIDIA DGX SuperPOD. Nos testes da NetApp, as configurações AFX 1K com um ou dois shelves TLC, ou dois shelves QLC, excederam os requisitos para uma unidade escalável do DGX SuperPOD. Para configurações validadas, consulte link:https://www.netapp.com/pdf.html?item=%2Fmedia%2F159595-nva-1184-superpod-gb300-afx-design-guide.pdf["NVA-1184: sistemas de armazenamento AFX da NetApp com NVIDIA DGX SuperPOD e sistemas NVIDIA DGX GB300"^] e link:https://www.netapp.com/pdf.html?item=%2Fmedia%2F159592-nva-1185-superpod-b300-afx-design-guide.pdf["NVA-1185: sistemas de armazenamento AFX da NetApp com NVIDIA DGX SuperPOD e sistemas NVIDIA DGX B300"^].
 
 Todos os discos usados com NetApp AFX são discos com classificação de desempenho, e tanto QLC quanto TLC terão desempenho quase idêntico em tráfego de leitura. QLC fica um pouco atrás no desempenho de gravação em comparação com TLC e pode apresentar um desgaste ligeiramente maior com cargas de trabalho de gravação intensiva.
 

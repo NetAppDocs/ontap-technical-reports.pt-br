@@ -53,11 +53,24 @@ Os clusters Unified ONTAP suportam até 24 nós, e cada nó adicionado também d
 
 image:image30.png["Imagem"]
 
-NetApp AFX suporta clusters em maior escala. A partir da versão 9.19.1, os clusters AFX podem atingir até 32 nós em um único cluster. E como todos os nós podem ver e acessar todos os discos, eles podem compartilhar o desempenho e a capacidade (até 32PB a partir do ONTAP 9.19.1) dessas unidades, de forma que nunca haja recursos ociosos. A movimentação de volumes não requer cópias, portanto ONTAP consegue mover automaticamente os volumes para os nós recém-adicionados para garantir uma utilização uniforme dos nós, enquanto a capacidade é distribuída uniformemente por meio da Storage Availability Zone.
+O NetApp AFX suporta maior escalabilidade para clusters. A partir da versão 9.19.1, os clusters AFX podem atingir 32 nós em um único cluster. No ONTAP 9.19.1GA, os clusters de 32 nós suportam um conjunto limitado de recursos. A partir do ONTAP 9.19.1P5, os clusters de 32 nós suportam a maioria dos recursos do ONTAP 9.19.1 (consulte <<32-node-feature-exceptions>>). E, como todos os nós podem ver e acessar todos os discos, eles podem compartilhar o desempenho e a capacidade (até 32PB a partir do ONTAP 9.19.1) dessas unidades, de modo que nunca haja nenhum recurso inutilizado. As movimentações de volumes não exigem cópias, portanto o ONTAP consegue mover automaticamente os volumes para os nós recém-adicionados para garantir a utilização uniforme dos nós, enquanto a capacidade é distribuída uniformemente pela Storage Availability Zone.
 
 *NetApp AFX – considerações adicionais de escala*
 
 image:image31.png["Imagem"]
+
+[[32-node-feature-exceptions]] === Exceções de recursos de 32 nós
+
+As seguintes exceções se aplicam a clusters AFX com mais de 8 nós, até 32 nós, executando o ONTAP 9.19.1P5:
+
+* SnapMirror Synchronous é compatível com clusters de até 24 nós.
+* A mobilidade de dados de SVM (migração de SVM) não tem suporte.
+* Os grupos de consistência, o SnapLock, o SnapMirror Cloud e o Data Infrastructure Insights não são qualificados em 32 nós no ONTAP 9.19.1P5.
+
+
+O SnapMirror active sync é suportado apenas em clusters AFX de 4 nós em qualquer versão; veja link:afx-architecture-feature-support.html["Alterações no suporte a recursos do ONTAP"].
+
+Clusters AFX 1K de 32 nós instalados com o ONTAP 9.19.1RC0 devem ser atualizados para a versão 9.19.1GA antes da atualização para a versão 9.19.1P5. Não há suporte para a atualização de clusters de 32 nós para versões ONTAP 9.20.1RC; aguarde uma versão 9.20.1 aprovada.
 
 Para informações sobre o tamanho máximo do cluster, consulte a link:afx-limits.html["Limites"] página.
 

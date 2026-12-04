@@ -22,7 +22,7 @@ ONTAP utiliza NVRAM como uma camada de proteção para proteger as gravações r
 
 O conteúdo do NVRAM também é constantemente replicado entre pares de HA, o que ajuda ainda mais a proteger a consistência de dados, pois, em caso de falha de um nó, o conteúdo do NVRAM será preservado no nó sobrevivente e gravado em disco.
 
-Em clusters ONTAP unificados, as placas NVRAM entre pares de HA são conectadas diretamente umas às outras. NetApp AFX move a replicação da NVRAM para a rede de backend do cluster. Como resultado, os nós parceiros de HA não têm um requisito de distância tão rígido para os nós. Em vez disso, os pares de HA podem ser separados até a distância máxima do ethernet.
+Em clusters unificados do ONTAP, as placas de NVRAM entre pares de HA são conectadas diretamente umas às outras. O NetApp AFX move a replicação de NVRAM para a rede de cluster de backend. Como resultado, os nós parceiros de HA não têm um requisito de distância tão rígido para os nós. Em vez disso, os parceiros de HA podem ficar em racks ou fileiras diferentes, dentro das distâncias de cabos e fibra óptica compatíveis com os switches do cluster de backend. Para ver o cabeamento compatível, consulte o link:https://docs.netapp.com/us-en/ontap-afx/install-setup/afx-cable-overview.html["Documentação de cabeamento AFX"^] e o link:https://hwu.netapp.com["Hardware Universe"^].
 
 *Replicação de NVRAM NetApp AFX*
 
@@ -55,7 +55,7 @@ Com o NetApp AFX, as falhas de nós assumem alguns comportamentos diferentes.
 
 * Como os nós não possuem discos e não existem agregados físicos, uma falha de nó não exigirá a transferência desses recursos. Em vez disso, apenas as interfaces de rede e a propriedade dos volumes são transferidas para outros nós.
 * As confirmações de NVRAM ainda ocorrem, mas através da rede de HA em vez de uma conexão direta.
-* Após a primeira transferência de volumes para o nó parceiro, o AFX redistribuirá os volumes entre os demais nós sobreviventes do cluster. Isso é possível graças à movimentação de volumes sem cópia.
+* Depois que os volumes realizarem o failover inicial para o nó parceiro, o AFX redistribuirá os volumes entre os demais nós sobreviventes do cluster. Isso é possível graças à movimentação de volumes sem cópia.
 * Quando o nó for recuperado, os volumes retornarão ao nó original.
 
 

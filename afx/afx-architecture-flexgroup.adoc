@@ -36,9 +36,31 @@ Além disso, o AFX habilita o Balanceamento de Capacidade Avançado por padrão 
 
 image:image23.png["Imagem"]
 
+
+
+[[flexgroup-changes-in-ontap-9-20-1]]
+[[flexgroup-9201]]
+== Alterações do FlexGroup no ONTAP 9.20.1
+
+O ONTAP 9.20.1 adiciona perfis de armazenamento ao provisionamento do FlexGroup. Especifique `-storage-profile` com `volume create` (ou a configuração do perfil de armazenamento no System Manager e na API REST) para escolher um dos dois perfis:
+
+* *padrão* -- o comportamento AFX existente. O ONTAP cria 10 constituintes por nó e reduz essa contagem para volumes FlexGroup menores, de forma que cada constituinte atenda ao tamanho mínimo recomendado de 100 GB.
+* *desempenho*: o ONTAP sempre cria os 10 constituintes completos por nó, portanto, o volume FlexGroup deve ter pelo menos 100 GB × 10 × o número de nós (por exemplo, 4 TB em um cluster de 4 nós). Criações abaixo desse tamanho falham em vez de usar menos constituintes. O ONTAP também anexa um grupo de políticas de QoS predefinido com um throughput mínimo garantido e sem limite máximo, portanto, o volume é priorizado em caso de contenção. Este perfil não pode ser combinado com um grupo de políticas de QoS personalizado.
+
+
+No ONTAP 9.20.1, o perfil de armazenamento é definido na criação e não pode ser alterado posteriormente.
+
+ONTAP 9.20.1 também calcula quanto espaço seria recuperado ao excluir um conjunto de snapshots em um volume FlexGroup. Use `volume snapshot compute-reclaimable`, a ação *Calcular Espaço Recuperável* no System Manager ou a API REST, que executa o cálculo como uma tarefa assíncrona. Lembre-se do seguinte:
+
+* O resultado é o espaço liberado ao excluir todos os instantâneos especificados em conjunto, e não a soma do valor individual de cada instantâneo.
+* Uma solicitação pode incluir até 256 snapshots, e apenas um cálculo é executado por volume de cada vez.
+* Os cálculos não são suportados em volumes de origem ou de cache do FlexCache.
+* Todos os nós do cluster devem executar o ONTAP 9.20.1.
+
+
 [cols="1,1"]
 |===
 
 
-| link:afx-architecture-feature-support.html["Anterior: alterações no suporte a recursos do ONTAP"] | link:afx-architecture-volume-moves.html["A seguir: movimentos de volume"] 
+| link:afx-architecture-fabricpool.html["Anterior: FabricPool tiering"] | link:afx-architecture-volume-moves.html["A seguir: movimentos de volume"] 
 |===
